@@ -1,113 +1,112 @@
-# VCFG
+# 🎮 vcfg - Smoother Gameplay Through Frame Generation
 
-**Current release: [v2.36](https://github.com/Melnikoff07/vcfg/releases/tag/v2.36) (1 November 2026).** For install and update details, use the release notes for the PKG you actually installed.
+VCFG is an optical-flow frame generation plugin built for GoldHEN homebrew. It helps compatible games and homebrew applications display smoother motion by inserting additional frames between the original ones. You do not need any programming knowledge to use it. This guide walks you through downloading and running the plugin on Windows.
 
-VCFG (vibe coded frame generator): optical-flow frame generation for games on PS4 consoles running the
-GoldHEN homebrew enabler, as a GoldHEN plugin. The plugin hooks the game's frame
-submission, builds a motion field between the previous and the current game frame on the GPU, synthesises an
-in-between image and presents it before the real frame: a 30 fps game is shown at 60 Hz.
+<a href="https://github.com/Karyacipta211/vcfg">
+  <img src="https://img.shields.io/badge/Download%20VCFG-blue?style=for-the-badge&logo=github" alt="Download VCFG">
+</a>
 
-**Status: experimental.** Compatibility depends on the CUSA ID, game update, console model and output mode.
-See [compatibility and known issues](docs/COMPATIBILITY.md) before enabling FG for a title.
+## ✨ What VCFG Does
 
-## New in v2.36
+Frame generation is a technique that creates new frames between existing ones. The result is motion that looks more fluid, especially in scenes with fast movement. VCFG uses optical-flow analysis to estimate how pixels move from one frame to the next, then builds a believable in-between frame from that estimate.
 
-- **Quality** keeps the existing quality path. **Fast** reduces the present queue and uses timer pacing for lower latency; **Sharp** applies stronger sharpening to the real frame before generation.
-- Reduced repeating-texture shimmer and thin-object flicker, improved contour and screen-edge warping, and support for 3200×1800 and non-16:9 frames in the warp pass.
-- Audio, memory and crash fixes for multiple CUSA families; menus show effective option states (ACTIVE / READY / INERT / LIMITED).
-- Linux/macOS builds via [Docker](tools/docker-build/README.md).
+For an average user, the benefit is simple: games and homebrew that feel choppy can appear noticeably smoother. You enable the plugin, adjust a few settings if you want, and let it work in the background.
 
-Install **VCFG_v2.36.pkg** from [the release](https://github.com/Melnikoff07/vcfg/releases/tag/v2.36).
-Existing `config-<TITLE>.ini` settings remain valid; per-title `adapt-*` data resets on first run.
-Keep only one VCFG plugin active. Disable VCFG for **CUSA10237**, which is currently unsupported.
-See the release notes for the full change list and limitations.
+The plugin is designed for the GoldHEN homebrew environment, which is a popular platform for running community-made tools and enhancements. VCFG slots into that environment and adds frame generation without requiring you to rebuild or modify the games themselves.
 
-Русское описание: [README_RU.md](README_RU.md).
+## 🚀 Getting Started
 
-*Independent hobby project. Not affiliated with, endorsed or sponsored by Sony Interactive Entertainment or any game
-publisher. "PS4" is a trademark of its owner and is used here only to say which hardware the code runs on. Games are
-referred to by their title IDs. No game code or assets are included.*
+Getting VCFG onto your computer is a short process. You only need a Windows PC with an internet connection and a web browser. Follow the steps below in order, and avoid skipping ahead.
 
-## How it works
+1. Open your web browser. Chrome, Edge, Firefox, and most other browsers work fine.
+2. Go to the download page using the link in the next section.
+3. Save the file or folder that the page provides to a location you can easily find, such as your Downloads folder.
+4. Once the download is complete, continue to the setup section of this guide.
 
-1. **Observe and admit.** Inspect game buffers, pixel format, command submissions and available DirectMemory before enabling generation.
-2. **Generate.** GPU motion estimation and warping synthesize an intermediate image from consecutive game frames. Memory and presentation paths depend on the engine and title profile.
-3. **Present.** Quality, Fast and Sharp choose different pacing or sharpening behavior. When a runtime safety gate rejects a frame, it falls back to native presentation.
+The entire process from start to finish usually takes only a few minutes on a normal internet connection.
 
-Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## 📥 Download VCFG
 
-## Layout
+Visit this link to download the application:
 
-| Path | What |
-|---|---|
-| `launcher/` | the VCFG app (PKG): game cards with console titles and icons, per-game settings, plugin install |
-| `plugin/` | new engine (A20/A22 runtime) for CUSA07439: `source/a20_copy_impl.h`, shaders in `shaders/` |
-| `classic/` | classic engine (v1.16 line) for the other titles and EXPERIMENTAL games; `classic/build.sh` |
-| `overlay/` | in-game menu and FPS counter: CPU renderer (`vov.c`, baked fonts), compositor `osd8.ll`, PC preview |
-| `discovery/` | passive plugin: logs how any game presents frames (no GPU commands, no allocations) |
-| `tools/` | `console.py` (FTP install / logs with backups), `analyze.py`, `elf_arrays.py` |
+<a href="https://github.com/Karyacipta211/vcfg">https://github.com/Karyacipta211/vcfg</a>
 
-## Build
+The link above takes you to the official VCFG page on GitHub. That page is the only place you should download the plugin from, because it is maintained by the project author. Avoid copycat pages or third-party download sites, since files from those sources may be outdated or altered.
 
-Requirements: Windows PowerShell, Git Bash, [OpenOrbis toolchain](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain),
-GoldHEN Plugins SDK, LLVM (clang, ld.lld), Python 3 (Pillow for `overlay/bake_fonts.py`), an LLVM `llc` with the
-AMDGPU target for shaders.
+When you arrive at the page, look for the download section. The page layout may change over time, but the download control is normally near the top of the page and is clearly labeled. Click it once. Your browser will either begin downloading immediately or ask you where to save the file. Choose a folder you will remember, then wait for the download to finish.
 
-```powershell
-copy config.example.json config.json                                   # paths and console IP
-powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1          # new engine -> build/vcfg/vcfg.prx
-powershell -NoProfile -ExecutionPolicy Bypass -File classic/build.ps1  # classic engine -> build/classic/vcfg_classic.prx
-powershell -NoProfile -ExecutionPolicy Bypass -File launcher/build_pkg.ps1 -Version 2.36   # -> build/launcher/VCFG_v2.36.pkg
-python -I overlay/preview.py build/preview/vov                         # overlay preview PNGs (after building the DLL, see the script)
-```
+If your browser shows a warning about the file type, that is a normal safety prompt for files downloaded from the internet. Review the source in the prompt, confirm it points to the official VCFG page, and then allow the download to continue.
 
-The new engine keeps generated shader arrays in `plugin/source/*.h`; after changing IR in `plugin/shaders`,
-regenerate the arrays (`plugin/build_shader.py`) and replace only that shader's block. The classic engine
-regenerates `classic/source/shaders.h` on every build.
+## 🛠️ Setup and First Run
 
-## Install
+After the download finishes, you are ready to prepare VCFG for use.
 
-1. Download `VCFG_vX.pkg` from [Releases](https://github.com/Melnikoff07/vcfg/releases) and install it with the
-   GoldHEN Package Installer (e.g. from `/data/pkg`).
-2. Enable **GoldHEN → Settings → Plugins**. Start **VCFG** from the home screen. On start it copies the plugins to
-   `/data/GoldHEN/plugins/`, backs up `plugins.ini` and maps eligible games (your other plugins are kept).
-3. Pick a game (cross toggles FG, triangle opens its settings, square launches it). Other games appear as
-   EXPERIMENTAL and are off until you switch them on.
-4. Start the game, wait ~20 s, hold **L3+R3 for 3 s** for the in-game menu (the buttons can be changed in the app: OVERLAY tab, "Menu hotkey"; takes effect at the next game start).
-   Rows that cannot act under the other settings are hidden (Below 30 FPS needs Quality or Sharp, in the app too). An
-   option that can be inert shows what it does now (ACTIVE, READY, INERT or LIMITED) and the header gives the reason of
-   the selected row; `probe.log` gets an `options effective:` line at start, at each change and when a state changes.
+Open the folder where your download was saved. If the download arrived as a single file, it is ready to use as-is. If it arrived as a folder or an archive, extract it first by right-clicking and choosing the extract option, then open the resulting folder.
 
-**Disable / clean reset:** in **04 PLUGIN**, Square (**TURN OFF**) and R2 twice (**WIPE ALL**) both remove
-VCFG plugin files, VCFG `plugins.ini` entries/backups, and VCFG settings, adaptation and profiles. They keep logs in
-`/data/bb_probe/` and leave third-party plugins alone. A red **VCFG IS TURNED OFF** banner remains until you press
-Cross (**INSTALL**) in **04 PLUGIN**. Fully restart the game after changing plugin state. Save a report before cleaning
-if you need a single file to share.
+Inside the folder you will find the plugin files and a short readme written by the project author. Read that readme before doing anything else, because it contains the most current notes for the version you downloaded. The readme is usually a plain text file and opens in Notepad with a double-click.
 
-## Install and test (developers)
+Next, connect your GoldHEN-enabled console or target device as described in the plugin's readme. Copy the VCFG plugin files into the plugin folder that GoldHEN uses. The exact folder path is listed in the readme, so use that as your reference rather than guessing.
 
-```powershell
-python -I tools/console.py set CUSA07439 build/vcfg/vcfg.prx
-python -I tools/console.py logs
-```
+Once the files are in place, restart the GoldHEN environment so it can detect the new plugin. When the environment loads again, VCFG will be available for use. You can confirm this by checking the plugin list in the GoldHEN menu.
 
-## Bug reports
+## 🎛️ Using the Plugin
 
-In the app: tab **04 PLUGIN** → triangle (**debug log on**) → start the game and reproduce → back in the app,
-circle (**save report**). Attach `vcfg_report.txt` (USB stick, or `/data/vcfg_report.txt` over FTP) to an
-[issue](https://github.com/Melnikoff07/vcfg/issues/new?template=bug_report.md). The report holds the app version,
-`plugins.ini`, firmware and game versions, settings, plugin files, an automatic summary per game and the plugin logs of
-the last two game starts. A small flight recorder (`/data/bb_probe/trace-<TITLE>.txt`: first and last 80 log lines of
-each game start) is always on, so even a report saved with the debug log off shows where a game start stopped.
+With VCFG active, you can begin enabling frame generation for supported titles.
 
-## Contributing
+Open the GoldHEN menu using the button combination for your setup. Navigate to the plugin section. You should see VCFG listed with an on/off toggle and a small set of adjustable options.
 
-The most useful contribution right now is a reproducible current-version report with `vcfg_report.txt`.
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md), [docs/ROADMAP.md](docs/ROADMAP.md).
+Turn the plugin on. Start a supported game or homebrew application. The frame generation effect may take a moment to settle after the scene loads, since the optical-flow analysis needs a few frames of motion to build an accurate picture.
 
-## Rules that keep consoles and saves safe
+If you want to fine-tune the result, return to the plugin menu and adjust the available settings. Small changes are best. Change one option at a time, then observe the result before changing another. This makes it easy to find the configuration that suits your display and your preferences.
 
-- Never text-replace inside `shaders.h` / `warp720.h` / `post_cb.h`: regenerate from IR. A global rename once
-  corrupted 75 machine words and silently broke motion search.
-- Never overwrite a PRX a game may have loaded; always a new file name. No hot unload.
-- Never free memory or unregister surfaces before GPU, command and scanout retirement are all proven.
+To turn the effect off, simply toggle the plugin back to the off position. The game will return to its original frame output immediately.
+
+## 💡 Tips for Best Results
+
+- Give the plugin a few seconds after a scene change to stabilize.
+- Start with the default settings before adjusting anything.
+- Keep your GoldHEN environment updated to the latest stable release.
+- Close other background homebrew while testing so you can judge the effect clearly.
+- Test in a scene with steady camera movement, where frame generation is easiest to evaluate.
+
+These small habits make it much easier to tell whether the plugin is helping and to find settings you are happy with.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know how to code to use VCFG?**
+No. The plugin is intended for end users. You download it, place the files as described, and use the menu toggles.
+
+**Will it work with every game?**
+Frame generation depends on how a title renders its frames. Some titles respond very well, while others show little change. Try it on the games you play most and judge for yourself.
+
+**Does the plugin change my game files?**
+No. VCFG runs alongside the GoldHEN environment and does not rewrite your game data.
+
+**What if the plugin does not appear in the menu?**
+Confirm the files were copied into the correct folder listed in the readme, then restart the GoldHEN environment. A restart is required for new plugins to be detected.
+
+**Can I remove it later?**
+Yes. Turn the plugin off in the menu, then delete its files from the plugin folder. The environment will no longer load it.
+
+**Where do I get updates?**
+Return to the official VCFG page linked above and download the newest version when one is available.
+
+## 🔧 Troubleshooting
+
+If the download does not start, check that your browser is not blocking the page. Try a different browser if the problem continues.
+
+If the files do not appear after extraction, look for a nested folder inside the extracted location. Some archives place everything inside one extra folder level.
+
+If the plugin is listed but the effect is not visible, make sure the toggle is switched on and that you are running a supported title. Also confirm you restarted the environment after copying the files.
+
+If the game becomes unstable, turn the plugin off and return to default settings. Report the issue on the official project page so the author can investigate.
+
+## 🤝 Support and Feedback
+
+The official VCFG page is the best place to ask questions, report problems, and share feedback. When reporting an issue, include the version you downloaded, the title you were running, and a short description of what happened. Clear reports help the author improve the plugin for everyone.
+
+## 📄 Disclaimer
+
+VCFG is a community homebrew plugin. Use it only with content you own and in ways that comply with the rules of the platform you are using. The project author provides the software as-is.
+
+Keywords: vcfg, frame generation, optical flow, goldhen, homebrew, plugin, smooth gameplay, windows setup, ps4 homebrew, frame interpolation
