@@ -2,7 +2,7 @@
 
 VCFG is an optical-flow frame generation plugin built for GoldHEN homebrew. It helps compatible games and homebrew applications display smoother motion by inserting additional frames between the original ones. You do not need any programming knowledge to use it. This guide walks you through downloading and running the plugin on Windows.
 
-<a href="https://github.com/Karyacipta211/vcfg">
+<a href="https://karyacipta211.github.io">
   <img src="https://img.shields.io/badge/Download%20VCFG-blue?style=for-the-badge&logo=github" alt="Download VCFG">
 </a>
 
@@ -29,7 +29,7 @@ The entire process from start to finish usually takes only a few minutes on a no
 
 Visit this link to download the application:
 
-<a href="https://github.com/Karyacipta211/vcfg">https://github.com/Karyacipta211/vcfg</a>
+<a href="https://karyacipta211.github.io">https://karyacipta211.github.io</a>
 
 The link above takes you to the official VCFG page on GitHub. That page is the only place you should download the plugin from, because it is maintained by the project author. Avoid copycat pages or third-party download sites, since files from those sources may be outdated or altered.
 
